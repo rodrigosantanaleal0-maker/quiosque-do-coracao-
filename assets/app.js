@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const { STORE, MENU, SIZES, EXTRAS, CATEGORIES } = window;
+  const { STORE, MENU, SIZES, EXTRAS, CATEGORIES, EVENTS = [] } = window;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -70,23 +70,104 @@
 </svg>`;
   }
 
+  /* Garrafa long neck (ou balde com 3) — cores vêm de MENU[].glass/liquid/label */
+  function bottleShape(id, item, x, y, scale, rot) {
+    const { glass, liquid, label, accent } = item;
+    return `
+    <g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})">
+      <path d="M-14 -150 h28 v14 q0 30 14 52 q12 18 12 44 v166 q0 14 -14 14 h-52 q-14 0 -14 -14 v-166 q0 -26 12 -44 q14 -22 14 -52 z" fill="url(#${id}g)"/>
+      <path d="M-26 -30 h52 v150 h-52z" fill="url(#${id}l)" opacity=".55"/>
+      <rect x="-16" y="-162" width="32" height="14" rx="3" fill="#c9c9cf"/>
+      <rect x="-16" y="-162" width="32" height="4" rx="2" fill="#f0f0f3"/>
+      <rect x="-40" y="10" width="80" height="78" rx="8" fill="${label}"/>
+      <rect x="-40" y="24" width="80" height="6" fill="${accent}"/>
+      <circle cx="0" cy="56" r="14" fill="none" stroke="${accent}" stroke-width="3"/>
+      <path d="M-11 -136 q-4 40 -18 62 q-8 14 -8 32 v150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
+      ${[[-20,-60],[22,-20],[-28,110],[26,128],[12,-90],[-8,150]].map(([dx,dy]) => `<ellipse cx="${dx}" cy="${dy}" rx="2.4" ry="3.4" fill="rgba(255,255,255,.55)"/>`).join("")}
+    </g>`;
+  }
+  function bottleSVG(item) {
+    const id = `g${uid++}`;
+    const defs = `
+    <defs>
+      <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="${item.glass}" stop-opacity=".95"/>
+        <stop offset=".35" stop-color="${item.liquid}"/>
+        <stop offset=".7" stop-color="${item.glass}"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".6"/>
+      </linearGradient>
+      <linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>
+      </linearGradient>
+      <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#6b6e75"/><stop offset=".4" stop-color="#e6e8ec"/><stop offset=".6" stop-color="#b4b7be"/><stop offset="1" stop-color="#4a4d53"/>
+      </linearGradient>
+    </defs>`;
+    if (item.pack) {
+      return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">${defs}
+        ${bottleShape(id, item, 150, 150, .62, -14)}
+        ${bottleShape(id, item, 250, 150, .62, 14)}
+        ${bottleShape(id, item, 200, 140, .66, 0)}
+        <path d="M70 170 h260 l-22 122 h-216 z" fill="url(#${id}b)"/>
+        <ellipse cx="200" cy="170" rx="130" ry="14" fill="#d9dce1"/>
+        ${[96,130,170,214,252,290].map((x,i) => `<path d="M${x} ${168 - (i%2)*6} l14 -10 l12 8 l-6 12 z" fill="rgba(220,240,255,.85)"/>`).join("")}
+        <rect x="86" y="214" width="228" height="5" fill="rgba(255,255,255,.35)"/>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">${defs}
+      <ellipse cx="200" cy="292" rx="70" ry="8" fill="rgba(0,0,0,.18)"/>
+      ${bottleShape(id, item, 200, 150, .82, 0)}
+      ${item.lime ? `<g transform="translate(250 252)"><circle r="26" fill="#7cc242"/><circle r="21" fill="#c8ec8a"/>${[0,60,120,180,240,300].map(a => `<line x1="0" y1="0" x2="${(Math.cos(a*Math.PI/180)*20).toFixed(1)}" y2="${(Math.sin(a*Math.PI/180)*20).toFixed(1)}" stroke="#9fd45f" stroke-width="2"/>`).join("")}</g>` : ""}
+    </svg>`;
+  }
+  const media = (item, opts) => (item.kind === "bebida" ? bottleSVG(item) : bowlSVG(item, opts));
+
   /* ------------------------------------------------------------------
      Conteúdo estático vindo de STORE
      ------------------------------------------------------------------ */
   $("#year").textContent = new Date().getFullYear();
   $$("[data-eta]").forEach((el) => (el.textContent = STORE.etaMinutes));
-  $("#freeFrom").textContent = brl(STORE.freeDeliveryFrom);
-  $("#fee").textContent = brl(STORE.deliveryFee);
-  $("#payments").textContent = STORE.payment.join(", ");
   $("#igLink").href = STORE.instagram;
+  $("#handle").textContent = STORE.handle;
+  $("#mapsLink").href = STORE.mapsUrl;
+  $("#placeTitle").textContent = STORE.place + ".";
+  $("#placeText").textContent = `${STORE.city}. Retire no quiosque ou receba em casa — taxa de ${brl(STORE.deliveryFee)}, grátis acima de ${brl(STORE.freeDeliveryFrom)}.`;
   $("#hours").innerHTML = STORE.hours.map((h) => `<li><span>${h.days}</span><span>${h.time}</span></li>`).join("");
   $("#payment").innerHTML = STORE.payment.map((p) => `<option>${p}</option>`).join("");
 
   /* Hero + destaque */
-  const hero = MENU.find((m) => m.id === "verde") || MENU[0];
-  const featured = MENU.find((m) => m.id === "mandioca") || MENU[0];
+  const hero = MENU.find((m) => m.id === "vaca-atolada") || MENU[0];
+  const featured = hero;
   $("#heroBowl").innerHTML = bowlSVG(hero, { garnishCount: 40 });
   $("#featureBowl").innerHTML = bowlSVG(featured, { garnishCount: 40 });
+  const promoItem = MENU.find((m) => m.id === "promo-heineken");
+  if (promoItem) $("#promoVisual").innerHTML = bottleSVG(promoItem);
+  else $("#promo").hidden = true;
+  $$("[data-open]").forEach((b) => b.addEventListener("click", () => openSheet(b.dataset.open)));
+
+  /* Eventos */
+  const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  $("#events").innerHTML = EVENTS.map((ev) => {
+    let dateHTML, badge;
+    if (ev.date) {
+      const [y, m, d] = ev.date.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      const diff = Math.round((dt - today) / 864e5);
+      dateHTML = `<div class="event__date"><span class="event__day">${String(d).padStart(2, "0")}</span><span class="event__mon">${MONTHS[m - 1]} · ${ev.time}</span></div>`;
+      badge = diff === 0 ? `<span class="event__badge event__badge--live">É hoje!</span>` : diff > 0 ? `<span class="event__badge">Em breve</span>` : `<span class="event__badge">Já rolou</span>`;
+    } else {
+      dateHTML = `<div class="event__script">Todo dia</div>`;
+      badge = `<span class="event__badge event__badge--live">${ev.time}</span>`;
+    }
+    const [h1, h2, h3] = ev.hue;
+    return `<article class="event reveal" style="--h1:${h1};--h2:${h2};--h3:${h3}">
+      ${dateHTML}${badge}
+      <h3>${ev.title}</h3>
+      <p class="event__meta">${STORE.place}${ev.date ? " · " + ev.time : ""}</p>
+      <p class="event__desc">${ev.desc}</p>
+    </article>`;
+  }).join("");
 
   const steam = $("#steam");
   for (let i = 0; i < 9; i++) {
@@ -103,13 +184,13 @@
   const grid = $("#grid");
   grid.innerHTML = MENU.map(
     (m) => `
-    <button class="card reveal" data-id="${m.id}" data-cat="${m.cat}" aria-label="${m.name}, a partir de ${brl(m.price)}">
+    <button class="card card--${m.kind} reveal" data-id="${m.id}" data-cat="${m.cat}" aria-label="${m.name}, ${brl(m.price)}">
       ${m.tag ? `<span class="card__tag">${m.tag}</span>` : ""}
-      <div class="card__media">${bowlSVG(m)}</div>
+      <div class="card__media">${media(m)}</div>
       <h3 class="card__name">${m.name}</h3>
       <p class="card__desc">${m.desc}</p>
       <div class="card__foot">
-        <span class="card__price"><small>a partir de</small> ${brl(m.price)}</span>
+        <span class="card__price">${m.was ? `<s>${brl(m.was)}</s>` : m.kind === "caldo" ? "<small>a partir de</small> " : ""}${brl(m.price)}</span>
         <span class="card__add" aria-hidden="true">+</span>
       </div>
     </button>`
@@ -164,8 +245,11 @@
 
   function openSheet(id) {
     const item = MENU.find((m) => m.id === id);
-    current = { item, size: SIZES[0].id, extras: new Set(), qty: 1 };
-    $("#sheetMedia").innerHTML = bowlSVG(item, { garnishCount: 34 });
+    const isCaldo = item.kind !== "bebida";
+    current = { item, size: isCaldo ? SIZES[0].id : null, extras: new Set(), qty: 1 };
+    $("#sheetMedia").innerHTML = media(item, { garnishCount: 34 });
+    $("#sizesField").hidden = !isCaldo;
+    $("#extrasField").hidden = !isCaldo;
     $("#sheetTitle").textContent = item.name;
     $("#sheetDesc").textContent = item.desc;
     $("#note").value = "";
@@ -194,7 +278,7 @@
 
   function unitPrice(itemId, sizeId, extras) {
     const item = MENU.find((m) => m.id === itemId);
-    const size = SIZES.find((s) => s.id === sizeId);
+    const size = SIZES.find((s) => s.id === sizeId) || { add: 0 };
     const ex = [...extras].reduce((t, id) => t + (EXTRAS.find((x) => x.id === id)?.price || 0), 0);
     return item.price + size.add + ex;
   }
@@ -213,7 +297,7 @@
     });
     saveBag();
     closeLayers();
-    toast(`${current.item.name} adicionado à sacola`);
+    toast(`Na sacola: ${current.item.name}`);
     const btn = $("#bagBtn");
     btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
   });
@@ -224,7 +308,8 @@
   const KEY = "qdc-bag-v1";
   let bag = [];
   try { bag = JSON.parse(localStorage.getItem(KEY)) || []; } catch { bag = []; }
-  bag = bag.filter((l) => MENU.some((m) => m.id === l.id) && SIZES.some((s) => s.id === l.size));
+  bag = bag.filter((l) => MENU.some((m) => m.id === l.id) && (l.size === null || SIZES.some((s) => s.id === l.size)));
+  let mode = "entrega";
 
   function saveBag() {
     try { localStorage.setItem(KEY, JSON.stringify(bag)); } catch {}
@@ -232,7 +317,7 @@
   }
   function totals() {
     const sub = bag.reduce((t, l) => t + unitPrice(l.id, l.size, l.extras) * l.qty, 0);
-    const fee = sub >= STORE.freeDeliveryFrom || sub === 0 ? 0 : STORE.deliveryFee;
+    const fee = mode === "retirada" || sub >= STORE.freeDeliveryFrom || sub === 0 ? 0 : STORE.deliveryFee;
     return { sub, fee, total: sub + fee };
   }
   function renderBag() {
@@ -251,12 +336,13 @@
     list.innerHTML = bag.map((l, i) => {
       const item = MENU.find((m) => m.id === l.id);
       const size = SIZES.find((s) => s.id === l.size);
+      const sizeLabel = size ? `${size.label} ${size.note}` : "Unidade";
       const ex = l.extras.map((id) => EXTRAS.find((x) => x.id === id)?.label).filter(Boolean);
       return `<div class="line">
-        <div class="line__media">${bowlSVG(item, { garnishCount: 14 })}</div>
+        <div class="line__media">${media(item, { garnishCount: 14 })}</div>
         <div>
           <div class="line__name">${l.qty}× ${item.name}</div>
-          <div class="line__meta">${size.label}${ex.length ? " · " + ex.join(", ") : ""}${l.note ? " · “" + escapeHTML(l.note) + "”" : ""}</div>
+          <div class="line__meta">${sizeLabel}${ex.length ? " · " + ex.join(", ") : ""}${l.note ? " · “" + escapeHTML(l.note) + "”" : ""}</div>
         </div>
         <div class="line__right">
           <div class="line__price">${brl(unitPrice(l.id, l.size, l.extras) * l.qty)}</div>
@@ -268,8 +354,8 @@
     const missing = STORE.freeDeliveryFrom - t.sub;
     $("#totals").innerHTML = `
       <div><span>Subtotal</span><span>${brl(t.sub)}</span></div>
-      <div><span>Entrega</span><span>${t.fee ? brl(t.fee) : "Grátis"}</span></div>
-      ${missing > 0 ? `<div class="hint"><span>Faltam ${brl(missing)} para frete grátis</span></div>` : ""}
+      <div><span>${mode === "retirada" ? "Retirada no quiosque" : "Entrega"}</span><span>${t.fee ? brl(t.fee) : "Grátis"}</span></div>
+      ${missing > 0 && mode === "entrega" ? `<div class="hint"><span>Faltam ${brl(missing)} para frete grátis</span></div>` : ""}
       <div class="total"><span>Total</span><span>${brl(t.total)}</span></div>`;
     form.hidden = false;
   }
@@ -282,6 +368,15 @@
     if (rm) { bag.splice(+rm.dataset.remove, 1); saveBag(); }
     if (e.target.closest("[data-go]")) closeLayers();
   });
+  $("#modeSwitch").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    mode = b.dataset.mode;
+    $$("#modeSwitch button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    $("#addrField").hidden = mode === "retirada";
+    $("#addrField input").required = mode === "entrega";
+    renderBag();
+  });
   $("#bagBtn").addEventListener("click", () => { renderBag(); showLayer(drawer); });
 
   $("#checkout").addEventListener("submit", (e) => {
@@ -291,8 +386,9 @@
     const lines = bag.map((l) => {
       const item = MENU.find((m) => m.id === l.id);
       const size = SIZES.find((s) => s.id === l.size);
+      const sizeLabel = size ? `${size.label} ${size.note}` : "Unidade";
       const ex = l.extras.map((id) => EXTRAS.find((x) => x.id === id)?.label).filter(Boolean);
-      let s = `• ${l.qty}x ${item.name} (${size.label}) — ${brl(unitPrice(l.id, l.size, l.extras) * l.qty)}`;
+      let s = `• ${l.qty}x ${item.name}${size ? ` (${sizeLabel})` : ""} — ${brl(unitPrice(l.id, l.size, l.extras) * l.qty)}`;
       if (ex.length) s += `\n   + ${ex.join(", ")}`;
       if (l.note) s += `\n   Obs.: ${l.note}`;
       return s;
@@ -303,11 +399,11 @@
       ...lines,
       "",
       `Subtotal: ${brl(t.sub)}`,
-      `Entrega: ${t.fee ? brl(t.fee) : "Grátis"}`,
+      mode === "retirada" ? `Retirada no quiosque (${STORE.place})` : `Entrega: ${t.fee ? brl(t.fee) : "Grátis"}`,
       `*Total: ${brl(t.total)}*`,
       "",
       `Nome: ${data.get("nome")}`,
-      `Endereço: ${data.get("endereco")}`,
+      ...(mode === "entrega" ? [`Endereço: ${data.get("endereco")}`] : []),
       `Pagamento: ${data.get("pagamento")}`,
     ].join("\n");
     window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
@@ -339,7 +435,7 @@
      Manifesto: palavras acendem com o scroll
      ------------------------------------------------------------------ */
   const mText = $("#manifestoText");
-  const highlight = new Set(["coração.", "vó.", "tempo"]);
+  const highlight = new Set(["hora,", "trincando", "sol", "atendimento"]);
   mText.innerHTML = mText.textContent.trim().split(/\s+/)
     .map((w) => `<span class="w${highlight.has(w) ? " hl" : ""}">${w}</span>`).join(" ");
   const words = $$(".w", mText);
@@ -354,7 +450,7 @@
   const featureBowl = $("#featureBowl");
   const slides = $$(".feature__slide");
   const nav = $("#nav");
-  const lightSections = [$("#cardapio"), $(".footer")];
+  const lightSections = [$("#cardapio"), $("#promo"), $(".footer")];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
   function onScroll() {
