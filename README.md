@@ -11,17 +11,15 @@ python3 -m http.server 8000   # http://localhost:8000
 
 ![Hero](docs/hero.png)
 ![Cardápio](docs/cardapio.png)
-![Destaque](docs/destaque.png)
-![Eventos](docs/eventos.png)
-![Produto](docs/produto.png)
+![Celular](docs/mobile.png)
 
 ## Editar conteúdo
 
-Tudo fica em **`assets/data.js`**: loja, WhatsApp, horários, frete, tamanhos, acompanhamentos, cardápio e agenda de eventos.
+Tudo fica em **`assets/data.js`**: loja, WhatsApp, horários, frete, tamanhos, acompanhamentos e cardápio.
 No arquivo, ✅ marca o que veio do perfil do Instagram e ✏️ marca o que é exemplo.
 
 **Veio do perfil:** a logo (recortada da foto de perfil, em `assets/logo-*.png`), a bio, a Praça do Coração em Santa Cruz Cabrália – BA,
-o *Caldo de Vaca Atolada* em destaque ("Hoje é dia", R$ 15), o horário "a partir das 17h" e os eventos (Os Timbaleiros, Ariane Reis, pôr do sol).
+o *Caldo de Vaca Atolada* em destaque ("Hoje é dia", R$ 15) e o horário "a partir das 17h".
 
 > ⚠️ **Antes de publicar, confirme:** o número do WhatsApp (`5500000000000`), os outros caldos e preços, os tamanhos, os acompanhamentos, o frete e as formas de pagamento.
 
@@ -32,24 +30,22 @@ Os créditos (autor, licença e link) ficam em `window.PHOTO_CREDITS`, no final 
 Esse crédito é exigido pelas licenças CC BY e CC BY-SA, então não o remova enquanto usar essas fotos.
 
 Para usar fotos próprias do quiosque, que é o ideal:
-1. Salve a foto em `assets/img/`, em proporção 4:3, com cerca de 1000px de largura.
-2. Aponte o campo `photo` do caldo (ou `heroPhoto`, `featurePhoto` e `placePhoto` em `STORE`) para o arquivo.
+1. Salve a foto em `assets/img/`, quadrada, com cerca de 800px de lado.
+2. Aponte o campo `photo` do caldo para o arquivo. O caldo do hero é definido em `STORE.featured`.
 3. Remova o crédito correspondente de `PHOTO_CREDITS`.
 
-Se alguma foto não carregar, o site desenha uma tigela no lugar, usando as cores `broth` e `garnish`.
-Os eventos ganham o selo "Em breve", "É hoje!" ou "Já rolou" automaticamente, conforme a data.
+As fotos são quadradas, vistas de cima, e aparecem recortadas em círculo dentro de uma tigela escura (componente `.bowl`).
+Para que tudo fique consistente, use fotos do caldo visto de cima, centralizado.
 
 ## Experiência
 
-- **Hero cinematográfico**: foto em tela cheia de um caldo sendo servido, com vapor animado. Ao rolar, a foto se aproxima e o texto some suavemente.
-- **Manifesto**: o texto acende palavra por palavra com o scroll.
-- **Destaque fixo**: a tela fica presa enquanto 3 capítulos passam ("Hoje é dia de Vaca Atolada", "Feito na hora", "Chega fumegando") e a foto circular do caldo gira levemente.
-- **Cardápio** com 6 caldos, cada um com foto, e filtros (Carnes, Clássicos, Frutos do mar).
-- **Eventos** com a agenda da praça.
-- **Ficha do produto** com controle segmentado de tamanho, acompanhamentos, observação e quantidade. No celular, abre como bottom sheet.
-- **Sacola** guardada no `localStorage`, com cálculo de frete grátis. O cliente escolhe **entrega ou retirada no quiosque**, e o checkout **envia o pedido formatado pelo WhatsApp**.
-- Nav de vidro (blur) que troca para o tema claro sobre seções claras.
-- Acessível: foco visível, Esc fecha os modais, aria nos controles, e `prefers-reduced-motion` desliga as animações.
+- **Hero em sequência fixa**: a tela trava enquanto a tigela de Vaca Atolada cresce e gira, com vapor.
+  Os destaques "Feito na hora", "Costela que desmancha" e "Chega fumegando" entram um de cada vez, e no fim aparece o botão de pedido.
+- **Manifesto**: o texto acende palavra por palavra com a rolagem.
+- **Cardápio horizontal**: a rolagem vertical faz os caldos deslizarem de lado, com barra de progresso.
+- **Ficha do caldo** com tamanho (copo, cumbuca ou família), acompanhamentos, observação e quantidade. No celular, abre como bottom sheet.
+- **Sacola** com entrega ou retirada no quiosque e frete grátis acima do valor mínimo. Ao finalizar, mostra o link do WhatsApp com o pedido já escrito.
+- Acessível: foco visível, Esc fecha os modais e `prefers-reduced-motion` desliga as animações.
 
 ## Design system
 
