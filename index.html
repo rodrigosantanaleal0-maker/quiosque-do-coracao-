@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Quiosque do Coração — Caldos feitos na hora · Cerveja gelada</title>
-  <meta name="description" content="Quiosque na Praça do Coração, Santa Cruz Cabrália – BA. Caldos feitos na hora, cerveja gelada e bom atendimento. Peça pelo WhatsApp." />
+  <title>Quiosque do Coração — Delivery de caldos feitos na hora</title>
+  <meta name="description" content="Delivery de caldos do Quiosque do Coração, na Praça do Coração em Santa Cruz Cabrália – BA. Caldos feitos na hora, pedido pelo WhatsApp." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="assets/logo-badge.png" />
   <link rel="apple-touch-icon" href="assets/logo-badge.png" />
   <meta property="og:title" content="Quiosque do Coração" />
-  <meta property="og:description" content="Caldos feitos na hora, cerveja gelada e bom atendimento na Praça do Coração." />
+  <meta property="og:description" content="Delivery de caldos feitos na hora, direto da Praça do Coração." />
   <meta property="og:image" content="assets/logo-badge.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +26,6 @@
       </a>
       <nav class="nav__links" aria-label="Seções">
         <a href="#cardapio">Cardápio</a>
-        <a href="#promo">Promoção</a>
         <a href="#eventos">Eventos</a>
         <a href="#info">Onde estamos</a>
       </nav>
@@ -41,21 +40,17 @@
     <!-- ============ HERO — pôr do sol na praça ============ -->
     <section class="hero" id="hero">
       <div class="hero__sticky">
-        <div class="hero__sky" aria-hidden="true"></div>
-        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__photo" id="heroPhoto" aria-hidden="true"></div>
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="steam steam--hero" id="steam" aria-hidden="true"></div>
         <div class="hero__copy">
-          <p class="eyebrow reveal"><span class="pin" aria-hidden="true"></span>Praça do Coração · Santa Cruz Cabrália – BA</p>
-          <h1 class="hero__title reveal">Caldos feitos na&nbsp;hora.<br /><span class="grad">Cerveja gelada.</span></h1>
-          <p class="hero__sub reveal">Do nosso quiosque direto pra você — com aquele bom atendimento de sempre.</p>
+          <p class="eyebrow reveal"><span class="pin" aria-hidden="true"></span>Delivery de caldos · Santa Cruz Cabrália – BA</p>
+          <h1 class="hero__title reveal">Caldos feitos na&nbsp;hora.<br /><span class="grad">Quentinhos na sua porta.</span></h1>
+          <p class="hero__sub reveal">Do nosso quiosque na Praça do Coração direto pra sua casa — com aquele bom atendimento de sempre.</p>
           <div class="hero__ctas reveal">
             <a href="#cardapio" class="btn btn--primary">Pedir agora</a>
             <a href="#manifesto" class="btn btn--link">Conheça o quiosque <span aria-hidden="true">›</span></a>
           </div>
-        </div>
-        <div class="hero__stage" id="heroStage" aria-hidden="true">
-          <div class="steam" id="steam"></div>
-          <div class="hero__bowl" id="heroBowl"></div>
-          <div class="hero__shadow"></div>
         </div>
       </div>
     </section>
@@ -64,7 +59,7 @@
     <section class="manifesto" id="manifesto">
       <img class="manifesto__logo reveal" src="assets/logo-light.png" alt="Quiosque do Coração" width="220" height="220" />
       <p class="manifesto__text" id="manifestoText">
-        Na Praça do Coração, o caldo sai na hora, a cerveja sai trincando e o pôr do sol vem de brinde. Tudo com aquele bom atendimento que faz você voltar.
+        Na Praça do Coração, todo caldo sai na hora: panela no fogo, tempero de casa e o carinho de quem cozinha com o coração. Agora ele vai quentinho até você, com aquele bom atendimento que faz você voltar.
       </p>
     </section>
 
@@ -72,7 +67,7 @@
     <section class="feature" id="feature">
       <div class="feature__sticky">
         <div class="feature__visual">
-          <div class="feature__bowl" id="featureBowl"></div>
+          <div class="feature__bowl feature__bowl--photo" id="featureBowl"></div>
         </div>
         <div class="feature__slides">
           <article class="feature__slide is-active" data-step="0">
@@ -88,7 +83,7 @@
           <article class="feature__slide" data-step="2">
             <p class="eyebrow">Delivery</p>
             <h2>Chega<br />fumegando.</h2>
-            <p>Pote lacrado e bolsa térmica. Ou passa na praça e retira no quiosque.</p>
+            <p>Pote lacrado e bolsa térmica. Ou, se preferir, passa na praça e retira no quiosque.</p>
           </article>
         </div>
       </div>
@@ -99,26 +94,11 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="eyebrow eyebrow--dark">Cardápio</p>
-          <h2 class="section-title">Caldo quente.<br />Cerveja gelada.</h2>
-          <p class="section-sub">Escolha, personalize e peça pelo WhatsApp.</p>
+          <h2 class="section-title">Escolha o seu caldo.</h2>
+          <p class="section-sub">Copo, cumbuca ou família. Personalize e peça pelo WhatsApp.</p>
         </header>
         <div class="chips reveal" id="chips" role="tablist" aria-label="Filtrar por categoria"></div>
         <div class="grid" id="grid"></div>
-      </div>
-    </section>
-
-    <!-- ============ PROMOÇÃO ============ -->
-    <section class="promo" id="promo">
-      <div class="container">
-        <div class="promo__card reveal">
-          <div class="promo__copy">
-            <p class="eyebrow eyebrow--light">Promoção</p>
-            <h2 class="promo__title">Heineken<br />geladíssima.</h2>
-            <p class="promo__price"><s>R$ 60,00</s> <span>R$ 45,00</span></p>
-            <button class="btn btn--white btn--lg" data-open="promo-heineken">Quero essa</button>
-          </div>
-          <div class="promo__visual" id="promoVisual" aria-hidden="true"></div>
-        </div>
       </div>
     </section>
 
@@ -128,7 +108,7 @@
         <header class="section-head section-head--left reveal">
           <p class="eyebrow">Eventos 🎉</p>
           <h2 class="section-title section-title--light">Pôr do sol,<br />música e praça.</h2>
-          <p class="section-sub section-sub--dark">Os Quiosques do Coração viram palco. Acompanhe a agenda no Instagram.</p>
+          <p class="section-sub section-sub--dark">Na praça tem cerveja gelada, música ao vivo e pôr do sol. O delivery leva só os caldos — o resto é convite pra você vir. 😉</p>
         </header>
         <div class="events__row" id="events"></div>
       </div>
@@ -145,7 +125,7 @@
           <li class="step reveal">
             <span class="step__num">01</span>
             <h3>Escolha</h3>
-            <p>Seu caldo, o tamanho e a cerveja pra acompanhar.</p>
+            <p>Seu caldo e o tamanho: copo, cumbuca ou família.</p>
           </li>
           <li class="step reveal">
             <span class="step__num">02</span>
@@ -169,7 +149,7 @@
           <h3 class="tile__title">Abre quando<br />o sol se põe.</h3>
           <ul class="hours" id="hours"></ul>
         </div>
-        <div class="tile reveal">
+        <div class="tile tile--place reveal">
           <p class="eyebrow eyebrow--dark">Onde estamos</p>
           <h3 class="tile__title" id="placeTitle"></h3>
           <p class="tile__text" id="placeText"></p>
@@ -196,7 +176,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span>© <span id="year"></span> Quiosque do Coração · Praça do Coração, Santa Cruz Cabrália – BA</span>
-      <span class="footer__muted">Venda de bebidas alcoólicas proibida para menores de 18 anos. Beba com moderação.</span>
+      <span class="footer__muted">Fotos ilustrativas. <button class="credits-btn" id="creditsBtn">Créditos das fotos</button></span>
     </div>
   </footer>
 
@@ -218,7 +198,7 @@
       </fieldset>
       <label class="field field--note">
         <span>Observação</span>
-        <input type="text" id="note" placeholder="Ex.: sem cebola, bem gelada…" maxlength="80" />
+        <input type="text" id="note" placeholder="Ex.: sem cebola, pouca pimenta…" maxlength="80" />
       </label>
     </div>
     <footer class="sheet__footer">
@@ -250,6 +230,15 @@
       <button class="btn btn--primary btn--block btn--lg" type="submit">Enviar pedido pelo WhatsApp</button>
     </form>
   </aside>
+
+  <section class="sheet sheet--credits" id="credits" role="dialog" aria-modal="true" aria-labelledby="creditsTitle" hidden>
+    <button class="icon-close" data-close aria-label="Fechar">×</button>
+    <div class="sheet__body">
+      <h3 class="sheet__title" id="creditsTitle">Créditos das fotos</h3>
+      <p class="sheet__desc">Fotos ilustrativas do Wikimedia Commons, usadas conforme as licenças abaixo.</p>
+      <ul class="credits" id="creditsList"></ul>
+    </div>
+  </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

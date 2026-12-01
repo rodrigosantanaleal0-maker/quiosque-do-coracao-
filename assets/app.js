@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const { STORE, MENU, SIZES, EXTRAS, CATEGORIES, EVENTS = [] } = window;
+  const { STORE, MENU, SIZES, EXTRAS, CATEGORIES, EVENTS = [], PHOTO_CREDITS = [] } = window;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -70,57 +70,20 @@
 </svg>`;
   }
 
-  /* Garrafa long neck (ou balde com 3) — cores vêm de MENU[].glass/liquid/label */
-  function bottleShape(id, item, x, y, scale, rot) {
-    const { glass, liquid, label, accent } = item;
-    return `
-    <g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})">
-      <path d="M-14 -150 h28 v14 q0 30 14 52 q12 18 12 44 v166 q0 14 -14 14 h-52 q-14 0 -14 -14 v-166 q0 -26 12 -44 q14 -22 14 -52 z" fill="url(#${id}g)"/>
-      <path d="M-26 -30 h52 v150 h-52z" fill="url(#${id}l)" opacity=".55"/>
-      <rect x="-16" y="-162" width="32" height="14" rx="3" fill="#c9c9cf"/>
-      <rect x="-16" y="-162" width="32" height="4" rx="2" fill="#f0f0f3"/>
-      <rect x="-40" y="10" width="80" height="78" rx="8" fill="${label}"/>
-      <rect x="-40" y="24" width="80" height="6" fill="${accent}"/>
-      <circle cx="0" cy="56" r="14" fill="none" stroke="${accent}" stroke-width="3"/>
-      <path d="M-11 -136 q-4 40 -18 62 q-8 14 -8 32 v150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
-      ${[[-20,-60],[22,-20],[-28,110],[26,128],[12,-90],[-8,150]].map(([dx,dy]) => `<ellipse cx="${dx}" cy="${dy}" rx="2.4" ry="3.4" fill="rgba(255,255,255,.55)"/>`).join("")}
-    </g>`;
+  /* Foto real do caldo (com o desenho como reserva se a foto não carregar) */
+  function media(item, opts = {}) {
+    if (!item.photo) return bowlSVG(item, opts);
+    const sizes = opts.sizes || "(max-width: 560px) 100vw, 380px";
+    return `<img class="photo" src="${item.photo}" alt="${item.name}" loading="${opts.eager ? "eager" : "lazy"}" decoding="async" sizes="${sizes}" data-fallback="${item.id}" />`;
   }
-  function bottleSVG(item) {
-    const id = `g${uid++}`;
-    const defs = `
-    <defs>
-      <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="${item.glass}" stop-opacity=".95"/>
-        <stop offset=".35" stop-color="${item.liquid}"/>
-        <stop offset=".7" stop-color="${item.glass}"/>
-        <stop offset="1" stop-color="#000" stop-opacity=".6"/>
-      </linearGradient>
-      <linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>
-      </linearGradient>
-      <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#6b6e75"/><stop offset=".4" stop-color="#e6e8ec"/><stop offset=".6" stop-color="#b4b7be"/><stop offset="1" stop-color="#4a4d53"/>
-      </linearGradient>
-    </defs>`;
-    if (item.pack) {
-      return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">${defs}
-        ${bottleShape(id, item, 150, 150, .62, -14)}
-        ${bottleShape(id, item, 250, 150, .62, 14)}
-        ${bottleShape(id, item, 200, 140, .66, 0)}
-        <path d="M70 170 h260 l-22 122 h-216 z" fill="url(#${id}b)"/>
-        <ellipse cx="200" cy="170" rx="130" ry="14" fill="#d9dce1"/>
-        ${[96,130,170,214,252,290].map((x,i) => `<path d="M${x} ${168 - (i%2)*6} l14 -10 l12 8 l-6 12 z" fill="rgba(220,240,255,.85)"/>`).join("")}
-        <rect x="86" y="214" width="228" height="5" fill="rgba(255,255,255,.35)"/>
-      </svg>`;
-    }
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">${defs}
-      <ellipse cx="200" cy="292" rx="70" ry="8" fill="rgba(0,0,0,.18)"/>
-      ${bottleShape(id, item, 200, 150, .82, 0)}
-      ${item.lime ? `<g transform="translate(250 252)"><circle r="26" fill="#7cc242"/><circle r="21" fill="#c8ec8a"/>${[0,60,120,180,240,300].map(a => `<line x1="0" y1="0" x2="${(Math.cos(a*Math.PI/180)*20).toFixed(1)}" y2="${(Math.sin(a*Math.PI/180)*20).toFixed(1)}" stroke="#9fd45f" stroke-width="2"/>`).join("")}</g>` : ""}
-    </svg>`;
-  }
-  const media = (item, opts) => (item.kind === "bebida" ? bottleSVG(item) : bowlSVG(item, opts));
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (img.tagName !== "IMG" || !img.dataset.fallback) return;
+    const item = MENU.find((m) => m.id === img.dataset.fallback);
+    const wrap = document.createElement("div");
+    wrap.innerHTML = bowlSVG(item);
+    img.replaceWith(wrap.firstElementChild);
+  }, true);
 
   /* ------------------------------------------------------------------
      Conteúdo estático vindo de STORE
@@ -138,12 +101,15 @@
   /* Hero + destaque */
   const hero = MENU.find((m) => m.id === "vaca-atolada") || MENU[0];
   const featured = hero;
-  $("#heroBowl").innerHTML = bowlSVG(hero, { garnishCount: 40 });
-  $("#featureBowl").innerHTML = bowlSVG(featured, { garnishCount: 40 });
-  const promoItem = MENU.find((m) => m.id === "promo-heineken");
-  if (promoItem) $("#promoVisual").innerHTML = bottleSVG(promoItem);
-  else $("#promo").hidden = true;
-  $$("[data-open]").forEach((b) => b.addEventListener("click", () => openSheet(b.dataset.open)));
+  $("#heroPhoto").style.backgroundImage = `url("${STORE.heroPhoto || hero.photo}")`;
+  $("#featureBowl").innerHTML = media({ ...featured, photo: STORE.featurePhoto || featured.photo }, { eager: true, sizes: "(max-width: 900px) 90vw, 560px", garnishCount: 40 });
+  if (STORE.placePhoto) $(".tile--place").style.setProperty("--place", `url("${new URL(STORE.placePhoto, location.href).href}")`);
+
+  /* Créditos das fotos (exigidos pelas licenças CC) */
+  $("#creditsList").innerHTML = PHOTO_CREDITS.map((c) =>
+    `<li><strong>${c.use}</strong> — <a href="${c.page}" target="_blank" rel="noopener">${c.title}</a>, por ${c.artist}, ${c.licenseUrl ? `<a href="${c.licenseUrl}" target="_blank" rel="noopener">${c.license}</a>` : c.license}. Recortada e redimensionada.</li>`
+  ).join("");
+  $("#creditsBtn").addEventListener("click", () => showLayer($("#credits")));
 
   /* Eventos */
   const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -184,13 +150,13 @@
   const grid = $("#grid");
   grid.innerHTML = MENU.map(
     (m) => `
-    <button class="card card--${m.kind} reveal" data-id="${m.id}" data-cat="${m.cat}" aria-label="${m.name}, ${brl(m.price)}">
+    <button class="card reveal" data-id="${m.id}" data-cat="${m.cat}" aria-label="${m.name}, ${brl(m.price)}">
       ${m.tag ? `<span class="card__tag">${m.tag}</span>` : ""}
       <div class="card__media">${media(m)}</div>
       <h3 class="card__name">${m.name}</h3>
       <p class="card__desc">${m.desc}</p>
       <div class="card__foot">
-        <span class="card__price">${m.was ? `<s>${brl(m.was)}</s>` : m.kind === "caldo" ? "<small>a partir de</small> " : ""}${brl(m.price)}</span>
+        <span class="card__price"><small>a partir de</small> ${brl(m.price)}</span>
         <span class="card__add" aria-hidden="true">+</span>
       </div>
     </button>`
@@ -235,6 +201,7 @@
   function closeLayers() {
     overlay.hidden = true;
     sheet.hidden = true;
+    $("#credits").hidden = true;
     drawer.hidden = true;
     document.body.style.overflow = "";
     lastFocus && lastFocus.focus && lastFocus.focus();
@@ -245,11 +212,8 @@
 
   function openSheet(id) {
     const item = MENU.find((m) => m.id === id);
-    const isCaldo = item.kind !== "bebida";
-    current = { item, size: isCaldo ? SIZES[0].id : null, extras: new Set(), qty: 1 };
-    $("#sheetMedia").innerHTML = media(item, { garnishCount: 34 });
-    $("#sizesField").hidden = !isCaldo;
-    $("#extrasField").hidden = !isCaldo;
+    current = { item, size: SIZES[0].id, extras: new Set(), qty: 1 };
+    $("#sheetMedia").innerHTML = media(item, { eager: true, sizes: "560px", garnishCount: 34 });
     $("#sheetTitle").textContent = item.name;
     $("#sheetDesc").textContent = item.desc;
     $("#note").value = "";
@@ -445,12 +409,12 @@
      ------------------------------------------------------------------ */
   const heroEl = $("#hero");
   const heroCopy = $(".hero__copy");
-  const heroStage = $("#heroStage");
+  const heroPhoto = $("#heroPhoto");
   const featureEl = $("#feature");
   const featureBowl = $("#featureBowl");
   const slides = $$(".feature__slide");
   const nav = $("#nav");
-  const lightSections = [$("#cardapio"), $("#promo"), $(".footer")];
+  const lightSections = [$("#cardapio"), $(".footer")];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
   function onScroll() {
@@ -462,7 +426,7 @@
     if (!reduceMotion) {
       heroCopy.style.transform = `translateY(${hp * -120}px) scale(${1 - hp * 0.12})`;
       heroCopy.style.opacity = 1 - clamp(hp * 1.8);
-      heroStage.style.transform = `translateY(${hp * -38}vh) scale(${1 + hp * 0.45}) rotate(${hp * -8}deg)`;
+      heroPhoto.style.transform = `scale(${1.12 - hp * 0.12})`;
     }
 
     // Manifesto
@@ -476,7 +440,7 @@
     const fp = clamp(-fr.top / (fr.height - vh));
     const step = Math.min(slides.length - 1, Math.floor(fp * slides.length));
     slides.forEach((s, i) => s.classList.toggle("is-active", i === step));
-    if (!reduceMotion) featureBowl.style.transform = `rotate(${fp * 40 - 20}deg) scale(${0.9 + Math.sin(fp * Math.PI) * 0.15})`;
+    if (!reduceMotion) featureBowl.style.transform = `scale(${0.92 + Math.sin(fp * Math.PI) * 0.08}) rotate(${(fp - 0.5) * 6}deg)`;
 
     // Nav claro sobre seções claras
     const y = nav.offsetHeight / 2;

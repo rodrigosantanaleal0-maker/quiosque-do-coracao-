@@ -1,8 +1,8 @@
 # Quiosque do Coração — Delivery de Caldos
 
-Site de delivery cinematográfico, no estilo Apple, para o **@quiosque_do_coracao**,
+Site de **delivery de caldos**, cinematográfico e no estilo Apple, para o **@quiosque_do_coracao**,
 o quiosque da **Praça do Coração, em Santa Cruz Cabrália (BA)**.
-Caldos feitos na hora, cerveja gelada e bom atendimento.
+O delivery leva só caldos. A cerveja gelada, a música e o pôr do sol ficam como convite para ir até a praça.
 É HTML, CSS e JS puros, sem build. Para rodar, abra o `index.html` ou sirva a pasta:
 
 ```bash
@@ -11,7 +11,7 @@ python3 -m http.server 8000   # http://localhost:8000
 
 ![Hero](docs/hero.png)
 ![Cardápio](docs/cardapio.png)
-![Promoção](docs/promocao.png)
+![Destaque](docs/destaque.png)
 ![Eventos](docs/eventos.png)
 ![Produto](docs/produto.png)
 
@@ -21,22 +21,31 @@ Tudo fica em **`assets/data.js`**: loja, WhatsApp, horários, frete, tamanhos, a
 No arquivo, ✅ marca o que veio do perfil do Instagram e ✏️ marca o que é exemplo.
 
 **Veio do perfil:** a logo (recortada da foto de perfil, em `assets/logo-*.png`), a bio, a Praça do Coração em Santa Cruz Cabrália – BA,
-o *Caldo de Vaca Atolada* em destaque ("Hoje é dia", R$ 15), a promoção Heineken (de R$ 60 por R$ 45),
-a cerveja "só geladíssima" (Heineken, Corona), o horário "a partir das 17h" e os eventos (Os Timbaleiros, Ariane Reis, pôr do sol).
+o *Caldo de Vaca Atolada* em destaque ("Hoje é dia", R$ 15), o horário "a partir das 17h" e os eventos (Os Timbaleiros, Ariane Reis, pôr do sol).
 
 > ⚠️ **Antes de publicar, confirme:** o número do WhatsApp (`5500000000000`), os outros caldos e preços, os tamanhos, os acompanhamentos, o frete e as formas de pagamento.
 
-Os caldos são desenhados em SVG a partir das cores `broth` e `garnish`, e as cervejas a partir de `glass`, `liquid` e `label`.
-Um item com `pack` aparece como balde com 3 garrafas.
+### Fotos
+
+As fotos em `assets/img/` são **ilustrativas** e vêm do [Wikimedia Commons](https://commons.wikimedia.org), com licenças livres (CC0, CC BY e CC BY-SA).
+Os créditos (autor, licença e link) ficam em `window.PHOTO_CREDITS`, no final de `assets/data.js`, e aparecem no site pelo link **"Créditos das fotos"**, no rodapé.
+Esse crédito é exigido pelas licenças CC BY e CC BY-SA, então não o remova enquanto usar essas fotos.
+
+Para usar fotos próprias do quiosque, que é o ideal:
+1. Salve a foto em `assets/img/`, em proporção 4:3, com cerca de 1000px de largura.
+2. Aponte o campo `photo` do caldo (ou `heroPhoto`, `featurePhoto` e `placePhoto` em `STORE`) para o arquivo.
+3. Remova o crédito correspondente de `PHOTO_CREDITS`.
+
+Se alguma foto não carregar, o site desenha uma tigela no lugar, usando as cores `broth` e `garnish`.
 Os eventos ganham o selo "Em breve", "É hoje!" ou "Já rolou" automaticamente, conforme a data.
 
 ## Experiência
 
-- **Hero cinematográfico**: pôr do sol no mar da praça, com a tigela de Vaca Atolada soltando vapor sobre o horizonte. Ao rolar, a tigela sobe e cresce.
+- **Hero cinematográfico**: foto em tela cheia de um caldo sendo servido, com vapor animado. Ao rolar, a foto se aproxima e o texto some suavemente.
 - **Manifesto**: o texto acende palavra por palavra com o scroll.
-- **Destaque fixo**: a tela fica presa enquanto 3 capítulos passam ("Hoje é dia de Vaca Atolada", "Feito na hora", "Chega fumegando") e a tigela gira.
-- **Promoção** Heineken com balde de gelo ilustrado, e **Eventos** com a agenda da praça.
-- **Cardápio** com filtros em pílula e cards com hover em mola.
+- **Destaque fixo**: a tela fica presa enquanto 3 capítulos passam ("Hoje é dia de Vaca Atolada", "Feito na hora", "Chega fumegando") e a foto circular do caldo gira levemente.
+- **Cardápio** com 6 caldos, cada um com foto, e filtros (Carnes, Clássicos, Frutos do mar).
+- **Eventos** com a agenda da praça.
 - **Ficha do produto** com controle segmentado de tamanho, acompanhamentos, observação e quantidade. No celular, abre como bottom sheet.
 - **Sacola** guardada no `localStorage`, com cálculo de frete grátis. O cliente escolhe **entrega ou retirada no quiosque**, e o checkout **envia o pedido formatado pelo WhatsApp**.
 - Nav de vidro (blur) que troca para o tema claro sobre seções claras.
@@ -72,5 +81,6 @@ Corpo de 17px (padrão iOS) e eyebrows em 15px/600 na cor de acento.
 index.html          # marcação das seções
 assets/data.js      # dados da loja (edite aqui)
 assets/styles.css   # design system + estilos
-assets/app.js       # tigelas SVG, scroll, cardápio, sacola, WhatsApp
+assets/app.js       # scroll, cardápio, sacola, WhatsApp, créditos
+assets/img/         # fotos (Wikimedia Commons, ver créditos)
 ```
