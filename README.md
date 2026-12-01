@@ -39,13 +39,14 @@ Para que tudo fique consistente, use fotos do caldo visto de cima, centralizado.
 
 ## Experiência
 
-- **Hero em sequência fixa**: a tela trava enquanto a tigela de Vaca Atolada cresce e gira, com vapor.
-  Os destaques "Feito na hora", "Costela que desmancha" e "Chega fumegando" entram um de cada vez, e no fim aparece o botão de pedido.
-- **Manifesto**: o texto acende palavra por palavra com a rolagem.
-- **Cardápio horizontal**: a rolagem vertical faz os caldos deslizarem de lado, com barra de progresso.
-- **Ficha do caldo** com tamanho (copo, cumbuca ou família), acompanhamentos, observação e quantidade. No celular, abre como bottom sheet.
-- **Sacola** com entrega ou retirada no quiosque e frete grátis acima do valor mínimo. Ao finalizar, mostra o link do WhatsApp com o pedido já escrito.
-- Acessível: foco visível, Esc fecha os modais e `prefers-reduced-motion` desliga as animações.
+Site de delivery direto ao ponto, sem textos de apresentação:
+
+- **Abertura animada**: a logo e a tigela de Vaca Atolada com vapor. Ao rolar, a tigela gira, cresce e dá lugar ao cardápio.
+- **Cardápio**: as informações da loja aparecem em chips (aberto, tempo, taxa, local), seguidas dos caldos com foto, nome e preço.
+  Os cards entram em cascata e as tigelas giram ao aparecer. No celular, vira uma lista no estilo app.
+- **Ficha do caldo**: tamanho, acompanhamentos, observação e quantidade.
+- **Barra da sacola** fixa no rodapé, com quantidade e total.
+- **Sacola**: entrega ou retirada. "Finalizar pedido" gera o link do WhatsApp com o pedido escrito.
 
 ## Design system
 
