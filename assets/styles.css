@@ -602,3 +602,4 @@ input:focus, select:focus { outline: none; border-color: var(--c-link); box-shad
 .sheet--credits .sheet__body { padding-top: var(--s-7); }
 .credits { margin: var(--s-5) 0 var(--s-4); padding-left: 18px; display: grid; gap: 10px; font-size: .875rem; color: var(--c-ink-2); }
 .credits a { color: var(--c-link); }
+.wa-link { margin-top: 0; text-align: center; }

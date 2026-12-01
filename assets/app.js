@@ -370,7 +370,13 @@
       ...(mode === "entrega" ? [`Endereço: ${data.get("endereco")}`] : []),
       `Pagamento: ${data.get("pagamento")}`,
     ].join("\n");
-    window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    const url = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`;
+    const link = $("#waLink");
+    link.href = url;
+    link.hidden = false;
+    let win = null;
+    try { win = window.open(url, "_blank", "noopener"); } catch {}
+    if (!win) toast("Toque em “Abrir conversa no WhatsApp” para enviar");
   });
 
   let toastTimer;
