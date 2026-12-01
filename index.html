@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Quiosque do Coração — Caldos feitos com o coração</title>
+  <meta name="description" content="Delivery de caldos artesanais. Caldo verde, mandioca com carne seca, camarão e muito mais — quentinhos na sua porta." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff3b30' d='M16 28s-11-6.6-11-15A6 6 0 0 1 16 9a6 6 0 0 1 11 4c0 8.4-11 15-11 15z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="brand" aria-label="Quiosque do Coração — início">
+        <svg class="brand__heart" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s-11-6.6-11-15A6 6 0 0 1 16 9a6 6 0 0 1 11 4c0 8.4-11 15-11 15z"/></svg>
+        <span>Quiosque do Coração</span>
+      </a>
+      <nav class="nav__links" aria-label="Seções">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#como">Como funciona</a>
+        <a href="#info">Horários</a>
+      </nav>
+      <button class="bag-btn" id="bagBtn" aria-label="Abrir sacola">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="bag-btn__count" id="bagCount" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO (cinematográfico) ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__sticky">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__copy">
+          <p class="eyebrow reveal">Delivery de caldos artesanais</p>
+          <h1 class="hero__title reveal">Caldo quente.<br /><span class="grad">Coração cheio.</span></h1>
+          <p class="hero__sub reveal">Receitas de família, cozidas devagar e entregues fumegando na sua porta.</p>
+          <div class="hero__ctas reveal">
+            <a href="#cardapio" class="btn btn--primary">Pedir agora</a>
+            <a href="#manifesto" class="btn btn--link">Conheça a casa <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+        <div class="hero__stage" id="heroStage" aria-hidden="true">
+          <div class="steam" id="steam"></div>
+          <div class="hero__bowl" id="heroBowl"></div>
+          <div class="hero__shadow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO (texto que acende no scroll) ============ -->
+    <section class="manifesto" id="manifesto">
+      <p class="manifesto__text" id="manifestoText">
+        Cada caldo começa cedo. Legumes escolhidos à mão, carnes cozidas por horas, temperos que vieram da cozinha da vó. Nada de pó, nada de pressa. Só o tempo certo, o fogo baixo e muito coração.
+      </p>
+    </section>
+
+    <!-- ============ DESTAQUE (scroll pinado) ============ -->
+    <section class="feature" id="feature">
+      <div class="feature__sticky">
+        <div class="feature__visual">
+          <div class="feature__bowl" id="featureBowl"></div>
+        </div>
+        <div class="feature__slides">
+          <article class="feature__slide is-active" data-step="0">
+            <p class="eyebrow">O caldo da casa</p>
+            <h2>Mandioca com<br />Carne Seca.</h2>
+            <p>Cremoso como um abraço. Carne seca dessalgada por 24 horas e cebola caramelizada no ponto.</p>
+          </article>
+          <article class="feature__slide" data-step="1">
+            <p class="eyebrow">Fogo baixo</p>
+            <h2>6 horas<br />de cozimento.</h2>
+            <p>O tempo que o sabor precisa para ficar profundo. Sem atalhos, sem conservantes.</p>
+          </article>
+          <article class="feature__slide" data-step="2">
+            <p class="eyebrow">Embalagem térmica</p>
+            <h2>Chega<br />fumegando.</h2>
+            <p>Potes lacrados e bolsa térmica. Do nosso fogão para a sua mesa, ainda quente.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARDÁPIO ============ -->
+    <section class="menu" id="cardapio">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow eyebrow--dark">Cardápio</p>
+          <h2 class="section-title">Escolha o seu caldo.</h2>
+          <p class="section-sub">Todos em 300 ml, 500 ml ou 1 litro. Personalize com acompanhamentos.</p>
+        </header>
+        <div class="chips reveal" id="chips" role="tablist" aria-label="Filtrar por categoria"></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section class="how" id="como">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Como funciona</p>
+          <h2 class="section-title section-title--light">Simples como<br />deve ser.</h2>
+        </header>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Escolha</h3>
+            <p>Navegue pelo cardápio e escolha seus caldos e o tamanho ideal.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Personalize</h3>
+            <p>Torradinhas, bacon, queijo, pimenta. Do seu jeito.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Receba quentinho</h3>
+            <p>Finalize pelo WhatsApp. Entregamos em <span data-eta></span> minutos.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ INFO / HORÁRIOS ============ -->
+    <section class="info" id="info">
+      <div class="container info__grid">
+        <div class="tile tile--dark reveal">
+          <p class="eyebrow">Horários</p>
+          <h3 class="tile__title">Aberto quando<br />o frio chega.</h3>
+          <ul class="hours" id="hours"></ul>
+        </div>
+        <div class="tile reveal">
+          <p class="eyebrow eyebrow--dark">Entrega</p>
+          <h3 class="tile__title">Frete grátis acima de <span id="freeFrom"></span>.</h3>
+          <p class="tile__text">Taxa fixa de <span id="fee"></span> no restante. Pagamento: <span id="payments"></span>.</p>
+        </div>
+        <div class="tile tile--accent reveal">
+          <p class="eyebrow eyebrow--light">Siga a gente</p>
+          <h3 class="tile__title">@quiosque_do_coracao</h3>
+          <a class="btn btn--white" id="igLink" target="_blank" rel="noopener">Abrir Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="final">
+      <div class="final__glow" aria-hidden="true"></div>
+      <h2 class="final__title reveal">Hoje é dia<br />de caldo.</h2>
+      <a href="#cardapio" class="btn btn--primary btn--lg reveal">Montar meu pedido</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year"></span> Quiosque do Coração. Feito com ♥.</span>
+      <span class="footer__muted">Preços e disponibilidade sujeitos a alteração.</span>
+    </div>
+  </footer>
+
+  <!-- ============ SHEET DE PRODUTO ============ -->
+  <div class="overlay" id="overlay" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <button class="icon-close" data-close aria-label="Fechar">×</button>
+    <div class="sheet__media" id="sheetMedia"></div>
+    <div class="sheet__body">
+      <h3 class="sheet__title" id="sheetTitle"></h3>
+      <p class="sheet__desc" id="sheetDesc"></p>
+      <fieldset class="field">
+        <legend>Tamanho</legend>
+        <div class="segmented" id="sizes"></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Acompanhamentos</legend>
+        <div class="extras" id="extras"></div>
+      </fieldset>
+      <label class="field field--note">
+        <span>Observação</span>
+        <input type="text" id="note" placeholder="Ex.: sem cebola" maxlength="80" />
+      </label>
+    </div>
+    <footer class="sheet__footer">
+      <div class="stepper" aria-label="Quantidade">
+        <button id="qtyMinus" aria-label="Diminuir">−</button>
+        <output id="qty">1</output>
+        <button id="qtyPlus" aria-label="Aumentar">+</button>
+      </div>
+      <button class="btn btn--primary btn--block" id="addBtn">Adicionar · <span id="sheetTotal"></span></button>
+    </footer>
+  </section>
+
+  <!-- ============ SACOLA ============ -->
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <header class="drawer__head">
+      <h3 id="drawerTitle">Sua sacola</h3>
+      <button class="icon-close" data-close aria-label="Fechar">×</button>
+    </header>
+    <div class="drawer__body" id="bagList"></div>
+    <form class="drawer__form" id="checkout" hidden>
+      <div class="totals" id="totals"></div>
+      <label class="input"><span>Nome</span><input name="nome" required autocomplete="name" /></label>
+      <label class="input"><span>Endereço completo</span><input name="endereco" required autocomplete="street-address" /></label>
+      <label class="input"><span>Pagamento</span><select name="pagamento" id="payment"></select></label>
+      <button class="btn btn--primary btn--block btn--lg" type="submit">
+        Enviar pedido pelo WhatsApp
+      </button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
